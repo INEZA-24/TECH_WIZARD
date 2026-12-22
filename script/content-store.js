@@ -4,7 +4,18 @@
 
   function normalizeProject(item){return{...item,tags:Array.isArray(item.tags)?item.tags:[],github:item.github||"",demo:item.demo||"",icon:item.icon||"fa-code",featured:item.featured===true,published:item.published!==false,sortOrder:item.sortOrder??item.sort_order??0}}
   function isPdfCertificate(value){if(!value)return false;return String(value).split("?")[0].split("#")[0].toLowerCase().endsWith(".pdf")}
-  function resolveCertificateAsset(value){if(!value)return"";if(/^https?:\/\//i.test(value)||value.startsWith("/")||value.startsWith("images/")||value.startsWith("portfolio-admin-starter/"))return value;const basePath=window.CERTIFICATE_ASSET_BASE_URL||"https://wizadmin.vercel.app/certificates";return basePath.replace(/\/$/,"")+"/"+encodeURIComponent(value.replace(/^certificates\//,""))}
+  function resolveCertificateAsset(value) {
+    if (!value) return "";
+    const upload = /^upload-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}-[a-z0-9_-]{1,64}[.](pdf|webp)$/;
+    if (upload.test(value)) {
+      const endpoint = window.DOCUMENT_API_BASE_URL || "https://wizadmin.vercel.app/api/documents";
+      return endpoint.replace(/\/$/, "") + "/" + value;
+    }
+    if (/^https?:\/\//i.test(value) || value.startsWith("/") || value.startsWith("images/") ||
+        value.startsWith("portfolio-admin-starter/")) return value;
+    const basePath = window.CERTIFICATE_ASSET_BASE_URL || "https://wizadmin.vercel.app/certificates";
+    return basePath.replace(/\/$/, "") + "/" + encodeURIComponent(value.replace(/^certificates\//, ""));
+  }
   function normalizeCertification(item){const certificateFile=item.certificateFile||item.certificate_file||item.image||"";const assetUrl=resolveCertificateAsset(certificateFile);const isPdf=isPdfCertificate(certificateFile||assetUrl);return{...item,issuedAt:item.issuedAt||item.issued_at||"",issuedAtLabel:item.issuedAtLabel||item.issued_at_label||"",skills:Array.isArray(item.skills)?item.skills:[],certificateFile,assetUrl,isPdf,fileType:isPdf?"pdf":"image",image:isPdf?"":assetUrl,icon:item.icon||"fa-certificate",published:item.published!==false,sortOrder:item.sortOrder??item.sort_order??0}}
   async function fetchSupabaseTable(table) {
     const endpoint = SUPABASE_URL + "/rest/v1/" + table + "?select=*&published=eq.true&order=sort_order.asc,created_at.desc";

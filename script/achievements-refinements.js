@@ -22,7 +22,7 @@
     function addLinks(parent, item) {
         const actions = element('div', 'achievement-actions');
         const file = item.certificate_file;
-        // Only accept a filename from the existing public certificate directory.
+        // Only accept a filename. The content store routes uploads and GitHub files separately.
         if (file && /^[^/\\]+[.](pdf|webp|png|jpe?g)$/i.test(file)) {
             const button = element('button', 'achievement-document-link', 'View Award');
             button.type = 'button';
