@@ -13,7 +13,7 @@ The admin app includes:
 - Projects content manager with Supabase create, read, update, and delete.
 - Achievements with multiple sections, draft publishing and three featured positions.
 - Certificates content manager with Supabase create, read, update, and delete.
-- Manual certificate file selection from `portfolio-admin-starter/public/certificates`.
+- Direct uploads, reusable documents and GitHub file selection in both editors.
 - Responsive desktop sidebar and mobile navigation.
 - Reusable UI primitives.
 - Delete confirmations, inline validation, toast feedback, empty states, and search.
@@ -47,7 +47,6 @@ Create `.env.local` from `.env.example`:
 ```env
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-SUPABASE_SERVICE_ROLE_KEY=your_service_role_key_for_secure_server_actions
 ```
 
 Real Supabase values are required for persistent database CRUD. Without them, the app uses local demo data only.
@@ -57,11 +56,23 @@ Real Supabase values are required for persistent database CRUD. Without them, th
 Run [add-achievements.sql](supabase/add-achievements.sql) **once before deploying** the admin and portfolio updates. Use the SQL editor in the existing Supabase project. Verify that the Auth user ID in the migration matches the approved admin in your project. The script creates a separate table with row level security and seeds eight achievements in one transaction. It stops if the table already exists. It leaves projects and certifications alone. The public page uses the original eight entries from `data/achievements.json` only if the API reports that the table is missing. An empty published list stays empty.
 
 1. Check that the admin preview lists eight achievements. The portfolio should show three recognitions, four competition milestones and three leadership entries. ICSC and FLL each appear in two sections.
-2. Open the ICSC award. The PDF should open in the existing viewer. For new files, commit a PDF or supported image to `public/certificates` in the admin app and redeploy the admin before choosing it in the editor. These assets are public even when linked from a draft.
+2. Open the ICSC award. The PDF should open in the existing viewer. For new files, see the two options below.
 3. Create a draft and verify that a signed-out portfolio visitor cannot see it. Choose a section and tick Published to make it visible. To free a featured position, first move its current occupant to Standard or unpublish it. Standard entries remain in their selected sections.
 4. Verify both previews before merging. To roll back the interface, redeploy the prior portfolio and admin versions. Leave the achievements table intact to preserve edits.
 
 Run `node --test tests/achievements.test.cjs` from the repository root to check the public rendering with local fixtures.
+
+## Document uploads
+
+After the achievements migration, verify the same admin Auth UUID and run [add-document-uploads.sql](supabase/add-document-uploads.sql) once. It creates the private `portfolio-documents` bucket and a read-only inventory function. The upload and signing paths use the existing public Supabase URL and anon key. No service role key is needed.
+
+- **Select existing** lists GitHub files and previous uploads. GitHub files are public even when used only on a draft. Selection still works when the inventory is unavailable.
+- **Upload new** accepts a PDF, PNG, JPEG or WebP up to 5,000,000 bytes. Save validates the form before sending a file. The browser fits images within 2560 pixels and encodes WebP. PDFs stay unchanged. Each upload gets a unique key. When a row save fails after an upload, retry with that file selected.
+- The portfolio resolves upload keys through `/api/documents/[file]` on the admin site. Storage RLS checks for a published reference in either table before the anonymous client can issue a two-minute link. PDFs are requested only on opening the viewer. An already issued link may work until it expires.
+- Unpublishing, replacing or deleting an entry leaves its file available for reuse. Only files referenced by a published entry remain available to new visitors. Check both tables before manually removing unused uploads in Supabase Storage.
+- The dashboard measures this bucket against a 1 GB budget and warns at 80%. Check organization usage separately if you have other buckets or projects.
+
+For verification run `node --test tests/*.test.cjs portfolio-admin-starter/tests/*.test.cjs` at the repository root after installing admin dependencies, then `npm run typecheck` and `npm run build` in the admin folder.
 
 ## Manual certificate files
 

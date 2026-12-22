@@ -12,6 +12,7 @@ import { Card } from '../ui/card';
 import { Input } from '../ui/input';
 import { Textarea } from '../ui/textarea';
 import { AdminShell } from './admin-shell';
+import { DocumentPicker, type DocumentHandle } from './document-picker';
 import { useAuth } from './auth-provider';
 
 const sectionKeys = Object.keys(categories) as Category[];
@@ -127,7 +128,7 @@ function AchievementDialog({ action, files, items, nextOrder, onClose, onComplet
   const { item } = action;
   const deleting = action.kind === 'delete';
   const verb = deleting ? 'Delete' : item ? 'Edit' : 'Add';
-  const existingFile = item?.certificate_file;
+  const picker = useRef<DocumentHandle>(null);
   const occupant = (position: number) => items.find(row =>
     row.id !== item?.id && row.published && row.featured_position === position);
 
@@ -150,6 +151,7 @@ function AchievementDialog({ action, files, items, nextOrder, onClose, onComplet
         const fields = readAchievement(new FormData(event.currentTarget));
         const conflict = fields.published && fields.featured_position && occupant(fields.featured_position);
         if (conflict) throw new Error('Move “' + conflict.title + '” to Standard first, or choose another position.');
+        fields.certificate_file = await picker.current!.resolve();
         await saveAchievement(fields, item);
         onComplete(fields.published ? 'Achievement published.' : 'Draft saved.');
       }
@@ -170,7 +172,7 @@ function AchievementDialog({ action, files, items, nextOrder, onClose, onComplet
           <Button type="button" variant="ghost" aria-label="Close" disabled={saving} onClick={onClose}><X size={18} /></Button>
         </header>
         {deleting ? (
-          <p className="p-5">Delete “{item?.title}” from every section? The document in GitHub will stay in place.</p>
+          <p className="p-5">Delete “{item?.title}” from every section? Any attached file will remain available in the picker.</p>
         ) : (
           <fieldset disabled={saving} className="grid min-w-0 gap-4 p-5 text-sm sm:grid-cols-2 [&_label]:min-w-0">
             <label className="sm:col-span-2">Title<Input name="title" defaultValue={item?.title} required /></label>
@@ -186,14 +188,7 @@ function AchievementDialog({ action, files, items, nextOrder, onClose, onComplet
                 </label>
               ))}
             </fieldset>
-            <label className="sm:col-span-2">Supporting document (optional)
-              <select name="certificate_file" defaultValue={existingFile ?? ''} className={selectStyle}>
-                <option value="">No document</option>
-                {existingFile && !files.includes(existingFile) && <option value={existingFile}>{existingFile} (missing from this build)</option>}
-                {files.map(file => <option value={file} key={file}>{file}</option>)}
-              </select>
-              <span className="text-xs text-muted-foreground">Choose a public file from the existing certificates folder in GitHub.</span>
-            </label>
+            <DocumentPicker ref={picker} optional current={item?.certificate_file ?? ''} files={files} />
             <label className="sm:col-span-2">External link (optional)<Input type="url" name="external_url" placeholder="https://" defaultValue={item?.external_url} /></label>
             <label>Featured position
               <select name="featured_position" className={selectStyle} defaultValue={item?.featured_position ?? 0}>

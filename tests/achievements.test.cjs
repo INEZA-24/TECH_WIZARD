@@ -109,3 +109,27 @@ test('a preview without the new table keeps the previous public highlights and t
         'FLL National Finals: Two Finalist Medals at 16',
     ]);
 });
+
+test('uploaded PDFs resolve only on opening the award and keep PDF viewer behavior', async () => {
+    const key = 'upload-8e31a9ae-f076-4dff-bf34-b4a55798eb04-test-award.pdf';
+    const { nodes, previews } = await render([{ ...award, certificate_file: key }]);
+    assert.equal(previews.length, 0);
+    find(nodes.recognitionList, 'button')[0].events.click();
+    assert.equal(previews[0].assetUrl, 'https://wizadmin.vercel.app/api/documents/' + key);
+    assert.equal(previews[0].isPdf, true);
+});
+
+test('certificate inventory can mix new uploads with original GitHub files', async () => {
+    const upload = 'upload-8e31a9ae-f076-4dff-bf34-b4a55798eb04-test.webp';
+    const context = vm.createContext({
+        window: {}, fetch: async () => ({ ok: true, json: async () =>
+            [upload, 'Award file.pdf', 'upload-old.webp'].map(certificate_file => ({ certificate_file })) }),
+    });
+    vm.runInContext(read('script/content-store.js'), context);
+    const [photo, pdf, old] = await context.window.PortfolioContentStore.loadCertifications();
+    assert.equal(photo.image, 'https://wizadmin.vercel.app/api/documents/' + upload);
+    assert.equal(photo.isPdf, false);
+    assert.equal(pdf.assetUrl, 'https://wizadmin.vercel.app/certificates/Award%20file.pdf');
+    assert.equal(pdf.image, '');
+    assert.equal(old.image, 'https://wizadmin.vercel.app/certificates/upload-old.webp');
+});

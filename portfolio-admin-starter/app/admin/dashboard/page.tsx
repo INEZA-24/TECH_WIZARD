@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Award, FolderKanban, Trophy } from 'lucide-react';
+import { DocumentStorage } from '../../../components/admin/document-picker';
 import { AdminShell } from '../../../components/admin/admin-shell';
 import { useAuth } from '../../../components/admin/auth-provider';
 import { Card } from '../../../components/ui/card';
@@ -81,6 +82,7 @@ export default function DashboardPage() {
           );
         })}
       </div>
+      <DocumentStorage />
     </AdminShell>
   );
 }
