@@ -1,6 +1,6 @@
 # Portfolio Admin Starter
 
-This folder contains the private Next.js admin dashboard for managing Tech Wizard portfolio content. It connects to Supabase for authentication and persistent project/certificate CRUD when Supabase environment variables are configured.
+This folder contains the private Next.js admin dashboard for managing Tech Wizard portfolio content. It connects to Supabase for authentication and persistent project, achievement and certificate management when Supabase environment variables are configured.
 
 ## Current status
 
@@ -11,6 +11,7 @@ The admin app includes:
 - Protected admin layout for mock/real sessions.
 - Dashboard overview with Supabase-backed totals when connected.
 - Projects content manager with Supabase create, read, update, and delete.
+- Achievements with multiple sections, draft publishing and three featured positions.
 - Certificates content manager with Supabase create, read, update, and delete.
 - Manual certificate file selection from `portfolio-admin-starter/public/certificates`.
 - Responsive desktop sidebar and mobile navigation.
@@ -18,13 +19,14 @@ The admin app includes:
 - Delete confirmations, inline validation, toast feedback, empty states, and search.
 - Supabase SQL/schema files aligned with the admin content contract.
 
-If Supabase is not configured, the CRUD screens fall back to local demo data so the UI can still be previewed. Local demo changes are not persistent.
+Without Supabase, projects and certificates use temporary demo data. The achievements editor requires Supabase.
 
 ## Admin routes
 
 - `/admin/login`
 - `/admin/dashboard`
 - `/admin/projects`
+- `/admin/achievements`
 - `/admin/certificates`
 
 ## Quick start
@@ -49,6 +51,17 @@ SUPABASE_SERVICE_ROLE_KEY=your_service_role_key_for_secure_server_actions
 ```
 
 Real Supabase values are required for persistent database CRUD. Without them, the app uses local demo data only.
+
+## Achievements
+
+Run [add-achievements.sql](supabase/add-achievements.sql) **once before deploying** the admin and portfolio updates. Use the SQL editor in the existing Supabase project. Verify that the Auth user ID in the migration matches the approved admin in your project. The script creates a separate table with row level security and seeds eight achievements in one transaction. It stops if the table already exists. It leaves projects and certifications alone. The public page uses the original eight entries from `data/achievements.json` only if the API reports that the table is missing. An empty published list stays empty.
+
+1. Check that the admin preview lists eight achievements. The portfolio should show three recognitions, four competition milestones and three leadership entries. ICSC and FLL each appear in two sections.
+2. Open the ICSC award. The PDF should open in the existing viewer. For new files, commit a PDF or supported image to `public/certificates` in the admin app and redeploy the admin before choosing it in the editor. These assets are public even when linked from a draft.
+3. Create a draft and verify that a signed-out portfolio visitor cannot see it. Choose a section and tick Published to make it visible. To free a featured position, first move its current occupant to Standard or unpublish it. Standard entries remain in their selected sections.
+4. Verify both previews before merging. To roll back the interface, redeploy the prior portfolio and admin versions. Leave the achievements table intact to preserve edits.
+
+Run `node --test tests/achievements.test.cjs` from the repository root to check the public rendering with local fixtures.
 
 ## Manual certificate files
 
