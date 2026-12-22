@@ -88,6 +88,7 @@
                     <p class="page-label">At a glance</p>
                     <h2 id="overview-title">Achievement Overview</h2>
                 </div>
+                <p id="achievementsStatus" class="achievements-status" role="status">Loading achievements…</p>
                 <div class="achievement-overview-grid">
                     <a class="achievement-metric" href="#featured-certifications">
                         <span class="achievement-metric-icon"><i class="fas fa-certificate" aria-hidden="true"></i></span>
@@ -97,19 +98,19 @@
                     </a>
                     <a class="achievement-metric" href="#recognition">
                         <span class="achievement-metric-icon"><i class="fas fa-award" aria-hidden="true"></i></span>
-                        <strong class="achievement-metric-number" id="totalRecognition">0</strong>
+                        <strong class="achievement-metric-number" id="totalRecognition">—</strong>
                         <span class="achievement-metric-title">Recognition</span>
                         <span class="achievement-metric-copy">Awards and notable recognition</span>
                     </a>
                     <a class="achievement-metric" href="#competitions">
                         <span class="achievement-metric-icon"><i class="fas fa-flag-checkered" aria-hidden="true"></i></span>
-                        <strong class="achievement-metric-number" id="totalCompetitions">0</strong>
+                        <strong class="achievement-metric-number" id="totalCompetitions">—</strong>
                         <span class="achievement-metric-title">Competition Milestones</span>
                         <span class="achievement-metric-copy">Qualifications and challenge experiences</span>
                     </a>
                     <a class="achievement-metric" href="#leadership-impact">
                         <span class="achievement-metric-icon"><i class="fas fa-people-group" aria-hidden="true"></i></span>
-                        <strong class="achievement-metric-number" id="totalLeadership">0</strong>
+                        <strong class="achievement-metric-number" id="totalLeadership">—</strong>
                         <span class="achievement-metric-title">Leadership & Impact</span>
                         <span class="achievement-metric-copy">Initiatives, teams and contribution</span>
                     </a>
@@ -117,39 +118,14 @@
             </div>
         </section>
 
-        <section class="featured-achievements-section" aria-labelledby="featured-achievements-title">
+        <section id="featuredAchievements" hidden class="featured-achievements-section" aria-labelledby="featured-achievements-title">
             <div class="container">
                 <div class="section-heading section-heading-left">
                     <p class="page-label">Selected highlights</p>
                     <h2 id="featured-achievements-title">Featured Achievements</h2>
                     <p>The milestones I want visitors to understand first, with more context than a simple badge or certificate can provide.</p>
                 </div>
-                <div class="featured-achievement-major">
-                    <div class="featured-achievement-symbol" aria-hidden="true">
-                        <span class="symbol-ring"></span>
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <div class="featured-achievement-copy">
-                        <span class="achievement-type">Competition</span>
-                        <h3>ICSC 2026 — Pre-Final Round Qualifier</h3>
-                        <p>Qualified for the Pre-Final Round of the International Computer Science Competition, representing an important milestone in competitive problem-solving and computer science.</p>
-                        <div class="achievement-meta"><span>International Computer Science Competition</span><span>2026</span></div>
-                    </div>
-                </div>
-                <div class="featured-achievement-grid">
-                    <article class="featured-achievement-card">
-                        <span class="achievement-type">Recognition</span>
-                        <h3>FTC Robotics — Certificate of Recognition</h3>
-                        <p>Recognized for contribution and dedication in robotics, including robot design, engineering and strategic gameplay.</p>
-                        <div class="achievement-meta"><span>College Saint André / FIRST</span><span>2024</span></div>
-                    </article>
-                    <article class="featured-achievement-card">
-                        <span class="achievement-type">Entrepreneurship</span>
-                        <h3>Wavumbuzi Entrepreneurship Challenge</h3>
-                        <p>Participated actively in the 5th Edition of the Wavumbuzi Entrepreneurship Challenge.</p>
-                        <div class="achievement-meta"><span>Wavumbuzi Rwanda</span><span>2025</span></div>
-                    </article>
-                </div>
+                <div id="featuredAchievementCards"></div>
             </div>
         </section>
 
@@ -158,14 +134,14 @@
                 <div class="achievement-list-block" id="recognition">
                     <div class="achievement-list-heading">
                         <div><p class="page-label">Recognition</p><h2>Awards & Recognition</h2></div>
-                        <span class="achievement-list-count" id="recognitionCountLabel">0 items</span>
+                        <span class="achievement-list-count" id="recognitionCountLabel">—</span>
                     </div>
                     <div class="achievement-list" id="recognitionList"></div>
                 </div>
                 <div class="achievement-list-block" id="competitions">
                     <div class="achievement-list-heading">
                         <div><p class="page-label">Milestones</p><h2>Competition Milestones</h2></div>
-                        <span class="achievement-list-count" id="competitionCountLabel">0 items</span>
+                        <span class="achievement-list-count" id="competitionCountLabel">—</span>
                     </div>
                     <div class="achievement-list" id="competitionList"></div>
                 </div>
@@ -231,8 +207,8 @@
                 <blockquote class="closing-quote">
                     <span class="closing-quote-accent" aria-hidden="true"></span>
                     <span class="closing-quote-mark" aria-hidden="true">&#10077;</span>
-                    <p class="closing-quote-text">“Every milestone should show progress, not just participation.”</p>
-                    <cite class="closing-quote-author">— A record of growth</cite>
+                    <p class="closing-quote-text"><span class="quote-pyramid-line">“You can’t connect the dots looking forward;</span> <span class="quote-pyramid-line">you can only connect them looking backwards.”</span></p>
+                    <cite class="closing-quote-author">Steve Jobs</cite>
                     <div class="closing-quote-decoration" aria-hidden="true"><span class="closing-quote-line"></span><span class="closing-quote-node"></span><span class="closing-quote-line"></span></div>
                 </blockquote>
             </div>
@@ -252,58 +228,6 @@
 
     <script src="script/content-store.js"></script>
     <script>
-        const recognitionItems = [
-            {
-                icon: 'fa-robot',
-                title: 'FTC Robotics — Certificate of Recognition',
-                description: 'Recognition for contribution and dedication in robotics, including robot design, engineering and strategic gameplay.',
-                organization: 'College Saint André / FIRST',
-                year: '2024'
-            }
-        ];
-
-        const competitionItems = [
-            {
-                icon: 'fa-code',
-                title: 'ICSC 2026 — Pre-Final Round Qualifier',
-                description: 'Advanced to the Pre-Final Round of the International Computer Science Competition.',
-                organization: 'ICSC',
-                year: '2026'
-            },
-            {
-                icon: 'fa-code-branch',
-                title: 'Open Source Hackathon — Repo-Pilot',
-                description: 'Built Repo-Pilot during an open-source hackathon focused on practical contribution tooling.',
-                organization: 'Elite Coders',
-                year: '2026'
-            },
-            {
-                icon: 'fa-lightbulb',
-                title: 'Wavumbuzi Entrepreneurship Challenge',
-                description: 'Active participant in the 5th Edition of the Wavumbuzi Entrepreneurship Challenge.',
-                organization: 'Wavumbuzi Rwanda',
-                year: '2025'
-            }
-        ];
-
-        const leadershipItems = [
-            {
-                year: '2026',
-                title: 'Founder & Leader — TECH INSPIRES',
-                description: 'Leading a youth-focused technology initiative built around practical skills, innovation and access to opportunity.'
-            },
-            {
-                year: '2026',
-                title: 'President — ICT & Innovation Club',
-                description: 'Leading student technology activities, workshops, competitions and innovation initiatives.'
-            },
-            {
-                year: '2026',
-                title: 'Robotics — Team Contribution',
-                description: 'Contributing across robotics teams, competition preparation and practical engineering experiences.'
-            }
-        ];
-
         const hamburger = document.getElementById('hamburger');
         const navLinks = document.getElementById('navLinks');
         const body = document.body;
@@ -365,37 +289,6 @@
         updateHeader();
         window.addEventListener('scroll', updateHeader, { passive: true });
         document.getElementById('year').textContent = new Date().getFullYear();
-
-        function renderAchievementLists() {
-            const render = item => `
-                <article class="achievement-list-item">
-                    <span class="achievement-list-icon"><i class="fas ${escapeHtml(item.icon)}" aria-hidden="true"></i></span>
-                    <div class="achievement-list-copy">
-                        <h3>${escapeHtml(item.title)}</h3>
-                        <p>${escapeHtml(item.description)}</p>
-                        <span>${escapeHtml(item.organization)}</span>
-                    </div>
-                    <time>${escapeHtml(item.year)}</time>
-                </article>`;
-
-            document.getElementById('recognitionList').innerHTML = recognitionItems.map(render).join('');
-            document.getElementById('competitionList').innerHTML = competitionItems.map(render).join('');
-            document.getElementById('totalRecognition').textContent = recognitionItems.length;
-            document.getElementById('totalCompetitions').textContent = competitionItems.length;
-            document.getElementById('recognitionCountLabel').textContent = `${recognitionItems.length} ${recognitionItems.length === 1 ? 'item' : 'items'}`;
-            document.getElementById('competitionCountLabel').textContent = `${competitionItems.length} items`;
-        }
-
-        function renderLeadership() {
-            const timeline = document.getElementById('leadershipTimeline');
-            timeline.innerHTML = leadershipItems.map(item => `
-                <article class="leadership-timeline-item">
-                    <time>${escapeHtml(item.year)}</time>
-                    <span class="leadership-timeline-node" aria-hidden="true"></span>
-                    <div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p></div>
-                </article>`).join('');
-            document.getElementById('totalLeadership').textContent = leadershipItems.length;
-        }
 
         function displayDate(cert) {
             return cert.issuedAtLabel || cert.issuedAt || 'Date not specified';
@@ -497,8 +390,9 @@
         }
 
         function resetViewer() {
+            popupImage.onerror = null;
             popupImage.hidden = true;
-            popupImage.src = '';
+            popupImage.removeAttribute('src');
             popupImage.alt = '';
             popupPdf.hidden = true;
             popupPdf.src = 'about:blank';
@@ -507,8 +401,11 @@
 
         function showCertificate(index) {
             if (index < 0 || index >= certificates.length) return;
+            showCredential(certificates[index], index);
+        }
+
+        function showCredential(cert, index = null) {
             currentCertIndex = index;
-            const cert = certificates[index];
             const assetUrl = getAssetUrl(cert);
             resetViewer();
 
@@ -535,8 +432,8 @@
                 };
             }
 
-            prevCertBtn.disabled = index === 0;
-            nextCertBtn.disabled = index === certificates.length - 1;
+            prevCertBtn.disabled = index === null || index === 0;
+            nextCertBtn.disabled = index === null || index === certificates.length - 1;
             certificatePopup.classList.add('active');
             certificatePopup.setAttribute('aria-hidden', 'false');
             requestAnimationFrame(() => popupContent.classList.add('active'));
@@ -563,16 +460,16 @@
 
         closePopup.addEventListener('click', closeCertificatePopup);
         certificatePopup.addEventListener('click', event => { if (event.target === certificatePopup) closeCertificatePopup(); });
-        prevCertBtn.addEventListener('click', () => { if (currentCertIndex > 0) showCertificate(currentCertIndex - 1); });
-        nextCertBtn.addEventListener('click', () => { if (currentCertIndex < certificates.length - 1) showCertificate(currentCertIndex + 1); });
+        prevCertBtn.addEventListener('click', () => { if (!prevCertBtn.disabled) showCertificate(currentCertIndex - 1); });
+        nextCertBtn.addEventListener('click', () => { if (!nextCertBtn.disabled) showCertificate(currentCertIndex + 1); });
         document.addEventListener('keydown', event => {
             if (event.key === 'Escape') {
                 if (certificatePopup.classList.contains('active')) closeCertificatePopup();
                 else closeMenu();
             }
             if (!certificatePopup.classList.contains('active')) return;
-            if (event.key === 'ArrowLeft' && currentCertIndex > 0) showCertificate(currentCertIndex - 1);
-            if (event.key === 'ArrowRight' && currentCertIndex < certificates.length - 1) showCertificate(currentCertIndex + 1);
+            if (event.key === 'ArrowLeft' && !prevCertBtn.disabled) showCertificate(currentCertIndex - 1);
+            if (event.key === 'ArrowRight' && !nextCertBtn.disabled) showCertificate(currentCertIndex + 1);
         });
 
         inventoryToggle.addEventListener('click', () => {
@@ -590,8 +487,6 @@
         certificateSearch.addEventListener('input', event => renderInventory(event.target.value));
 
         document.addEventListener('DOMContentLoaded', async () => {
-            renderAchievementLists();
-            renderLeadership();
             try {
                 certificates = await window.PortfolioContentStore.loadCertifications();
                 document.getElementById('totalCertifications').textContent = certificates.length;
@@ -604,6 +499,7 @@
             }
         });
     </script>
+    <script src="script/achievements-refinements.js" data-achievements-refinements></script>
     <script src="script/network-background.js"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Award, FolderKanban, LayoutDashboard, LogOut, WandSparkles } from 'lucide-react';
+import { Award, FolderKanban, LayoutDashboard, LogOut, Trophy, WandSparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Button } from '../ui/button';
 import { cn } from '../../lib/utils';
@@ -11,6 +11,7 @@ import { useAuth } from './auth-provider';
 const navItems = [
   { href: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/admin/projects', label: 'Projects', icon: FolderKanban },
+  { href: '/admin/achievements', label: 'Achievements', icon: Trophy },
   { href: '/admin/certificates', label: 'Certificates', icon: Award },
 ];
 
@@ -38,7 +39,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <Link href="/admin/dashboard" className="font-black text-primary">Tech Wizard</Link>
             <Button variant="ghost" onClick={() => signOut()} aria-label="Sign out"><LogOut size={18} /></Button>
           </div>
-          <NavList pathname={pathname} className="mt-4 grid grid-cols-3 gap-2" compact />
+          <NavList pathname={pathname} className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-4" compact />
         </div>
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
           {children}
@@ -76,7 +77,7 @@ function NavList({ pathname, className, compact = false }: { pathname: string; c
             )}
           >
             <Icon size={compact ? 15 : 18} />
-            <span className={compact ? 'sr-only sm:not-sr-only' : ''}>{item.label}</span>
+            <span className={compact ? 'text-xs' : ''}>{item.label}</span>
           </Link>
         );
       })}

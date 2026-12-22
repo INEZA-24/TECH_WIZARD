@@ -1,0 +1,132 @@
+[
+  {
+    "title": "ICSC 2026: Qualification Round Special Honour",
+    "description": "Successfully participated in the 2026 Qualification Round and received a Special Honour after my submitted code was successfully evaluated and passed all test cases.",
+    "organization": "International Computer Science Competition",
+    "date_label": "20 July 2026",
+    "categories": [
+      "competition",
+      "recognition"
+    ],
+    "icon": "fa-code",
+    "certificate_file": "ICSC_Qualification_Round_Certificate.pdf",
+    "featured_position": 1,
+    "featured_label": "Competition & Recognition",
+    "sort_order": 1,
+    "published": true,
+    "external_url": ""
+  },
+  {
+    "title": "FTC Robotics: Certificate of Recognition",
+    "description": "Recognized for contribution and dedication in robotics, including robot design, engineering and strategic gameplay.",
+    "organization": "College Saint André / FIRST",
+    "date_label": "2024",
+    "categories": [
+      "recognition"
+    ],
+    "icon": "fa-robot",
+    "certificate_file": "",
+    "featured_position": 2,
+    "featured_label": "Recognition",
+    "sort_order": 2,
+    "published": true,
+    "external_url": ""
+  },
+  {
+    "title": "FLL National Finals: Two Finalist Medals at 16",
+    "description": "Reached the FLL National Finals with my team and earned two finalist medals at age 16, marking an early national-level robotics milestone.",
+    "organization": "FIRST LEGO League",
+    "date_label": "Age 16",
+    "categories": [
+      "recognition",
+      "competition"
+    ],
+    "icon": "fa-medal",
+    "certificate_file": "",
+    "featured_position": 3,
+    "featured_label": "Robotics",
+    "sort_order": 3,
+    "published": true,
+    "external_url": ""
+  },
+  {
+    "title": "Open Source Hackathon: Repo-Pilot",
+    "description": "Built Repo-Pilot during an open-source hackathon focused on practical contribution tooling.",
+    "organization": "Elite Coders",
+    "date_label": "2026",
+    "categories": [
+      "competition"
+    ],
+    "icon": "fa-code-branch",
+    "certificate_file": "",
+    "featured_position": null,
+    "featured_label": "",
+    "sort_order": 4,
+    "published": true,
+    "external_url": ""
+  },
+  {
+    "title": "Wavumbuzi Entrepreneurship Challenge",
+    "description": "Participated actively in the 5th Edition of the Wavumbuzi Entrepreneurship Challenge.",
+    "organization": "Wavumbuzi Rwanda",
+    "date_label": "2025",
+    "categories": [
+      "competition"
+    ],
+    "icon": "fa-lightbulb",
+    "certificate_file": "",
+    "featured_position": null,
+    "featured_label": "",
+    "sort_order": 5,
+    "published": true,
+    "external_url": ""
+  },
+  {
+    "title": "Founder & Leader: TECH INSPIRES",
+    "description": "Leading a youth-focused technology initiative built around practical skills, innovation and access to opportunity.",
+    "organization": "",
+    "date_label": "2026",
+    "categories": [
+      "leadership"
+    ],
+    "icon": "fa-people-group",
+    "certificate_file": "",
+    "featured_position": null,
+    "featured_label": "",
+    "sort_order": 6,
+    "published": true,
+    "external_url": ""
+  },
+  {
+    "title": "President: ICT & Innovation Club",
+    "description": "Leading student technology activities, workshops, competitions and innovation initiatives.",
+    "organization": "",
+    "date_label": "2026",
+    "categories": [
+      "leadership"
+    ],
+    "icon": "fa-laptop-code",
+    "certificate_file": "",
+    "featured_position": null,
+    "featured_label": "",
+    "sort_order": 7,
+    "published": true,
+    "external_url": ""
+  },
+  {
+    "title": "Robotics: Team Contribution",
+    "description": "Contributing across robotics teams, competition preparation and practical engineering experiences.",
+    "organization": "",
+    "date_label": "2026",
+    "categories": [
+      "leadership"
+    ],
+    "icon": "fa-robot",
+    "certificate_file": "",
+    "featured_position": null,
+    "featured_label": "",
+    "sort_order": 8,
+    "published": true,
+    "external_url": ""
+  }
+]

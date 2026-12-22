@@ -355,15 +355,6 @@
         });
     }
 
-    function loadAchievementsRefinements() {
-        if (!document.body.classList.contains('achievements-page-body')) return;
-        if (document.querySelector('script[data-achievements-refinements]')) return;
-        const script = document.createElement('script');
-        script.src = 'script/achievements-refinements.js';
-        script.dataset.achievementsRefinements = 'true';
-        document.body.appendChild(script);
-    }
-
     function loadUiMotion() {
         if (document.querySelector('script[data-portfolio-ui-motion]')) return;
         const script = document.createElement('script');
@@ -374,7 +365,6 @@
 
     function initialize() {
         updateAchievementsNavigation();
-        loadAchievementsRefinements();
         loadUiMotion();
         document.querySelectorAll('.network-background[data-network-mode]').forEach((host) => {
             if (!host.dataset.networkReady) {
