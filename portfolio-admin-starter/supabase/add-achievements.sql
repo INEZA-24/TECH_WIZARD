@@ -50,12 +50,22 @@ revoke all on table public.achievements from anon, authenticated;
 grant select on table public.achievements to anon, authenticated;
 grant insert, update, delete on table public.achievements to authenticated;
 
+-- Public visitors see published rows. Each role has one read policy.
 create policy "Read published achievements" on public.achievements
-  for select to anon, authenticated using (published);
-create policy "Manage achievements as portfolio administrator" on public.achievements
-  for all to authenticated
+  for select to anon using (published);
+create policy "Read published achievements or manage drafts" on public.achievements
+  for select to authenticated
+  using (published or (select auth.uid()) = 'b2076c39-389f-441a-8e44-60543948c5b2'::uuid);
+create policy "Create achievements as portfolio administrator" on public.achievements
+  for insert to authenticated
+  with check ((select auth.uid()) = 'b2076c39-389f-441a-8e44-60543948c5b2'::uuid);
+create policy "Edit achievements as portfolio administrator" on public.achievements
+  for update to authenticated
   using ((select auth.uid()) = 'b2076c39-389f-441a-8e44-60543948c5b2'::uuid)
   with check ((select auth.uid()) = 'b2076c39-389f-441a-8e44-60543948c5b2'::uuid);
+create policy "Delete achievements as portfolio administrator" on public.achievements
+  for delete to authenticated
+  using ((select auth.uid()) = 'b2076c39-389f-441a-8e44-60543948c5b2'::uuid);
 
 -- Keep one row per achievement, even for achievements in multiple lists.
 insert into public.achievements
