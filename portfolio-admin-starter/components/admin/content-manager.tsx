@@ -1,5 +1,6 @@
 'use client';
 
+import { ProjectEditor } from './project-editor';
 import { DocumentPicker, type DocumentHandle } from './document-picker';
 import { FormEvent, useRef, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Edit3, Plus, Search, Trash2, X } from 'lucide-react';
@@ -59,7 +60,7 @@ export function ContentManager({
 }) {
   const { isAuthenticated } = useAuth();
   const picker = useRef<DocumentHandle>(null);
-  const [items, setItems] = useState<Item[]>(initialItems);
+  const [items, setItems] = useState<Item[]>(isSupabaseConfigured ? [] : initialItems);
   const [query, setQuery] = useState('');
   const [editing, setEditing] = useState<Item | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Item | null>(null);
@@ -124,13 +125,11 @@ export function ContentManager({
       setIsSaving(false);
     }
   }
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  async function submitCertificate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!editing || isSaving) return;
+    if (!editing || !('certificateFile' in editing) || isSaving) return;
     const form = new FormData(event.currentTarget);
-    const next = isProjects
-      ? buildProject(editing as Project, form)
-      : buildCertificate(editing as Certificate, form);
+    const next = buildCertificate(editing, form);
     const validation = validateItem(next, isProjects, items);
     if (Object.keys(validation).length) {
       setErrors(validation);
@@ -141,8 +140,8 @@ export function ContentManager({
     setIsSaving(true);
     setErrors({});
     try {
-      if ('certificateFile' in next) next.certificateFile = await picker.current!.resolve();
-      const saved = await persistItem(mode, next, exists);
+      next.certificateFile = await picker.current!.resolve();
+      const saved = isSupabaseConfigured ? await saveContent('certificates', next, exists) : next;
       setItems((current) =>
         exists ? current.map((item) => (item.id === saved.id ? saved : item)) : [saved, ...current],
       );
@@ -198,18 +197,51 @@ export function ContentManager({
         }}
         onDelete={setDeleteTarget}
       />
-      {editing && (
-        <EditorDialog
+      {editing && 'tags' in editing && (
+        <ProjectEditor
+          key={editing.id}
+          project={editing}
+          original={items.find((item) => item.id === editing.id) as Project | undefined}
+          validate={(form) => {
+            const card = buildProject(editing, form);
+            const issues = validateItem(card, true, items);
+            setErrors(issues);
+            return Object.keys(issues).length ? null : card;
+          }}
+          onProgress={(saved) =>
+            setItems((current) =>
+              current.some((item) => item.id === saved.id)
+                ? current.map((item) => (item.id === saved.id ? saved : item))
+                : [saved, ...current],
+            )
+          }
+          onSaved={(saved) => {
+            setEditing(null);
+            setErrors({});
+            setToast({
+              type: 'success',
+              message: saved.title + ' saved ' + (isSupabaseConfigured ? 'in Supabase.' : 'locally.'),
+            });
+          }}
+          onClose={() => {
+            setEditing(null);
+            setErrors({});
+          }}
+        >
+          <ProjectFields item={editing} errors={errors} />
+        </ProjectEditor>
+      )}
+      {editing && 'certificateFile' in editing && (
+        <CertificateDialog
           picker={picker}
           item={editing}
-          isProjects={isProjects}
           certificateAssets={certificateAssets}
           errors={errors}
           onClose={() => {
             setEditing(null);
             setErrors({});
           }}
-          onSubmit={submit}
+          onSubmit={submitCertificate}
           isSaving={isSaving}
         />
       )}{' '}
@@ -308,6 +340,15 @@ function ContentTable({
                   <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
                     {item.published ? 'Published' : 'Draft'}
                   </span>
+                  {'tags' in item && item.study && (
+                    <p className="mt-2 whitespace-nowrap text-xs text-muted-foreground">
+                      {item.study.published
+                        ? item.published
+                          ? 'Case study published'
+                          : 'Case study hidden'
+                        : 'Case study draft'}
+                    </p>
+                  )}
                 </td>
                 <td className="px-5 py-4 text-muted-foreground">{item.sortOrder}</td>
                 <td className="px-5 py-4">
@@ -341,10 +382,9 @@ function ContentTable({
     </Card>
   );
 }
-function EditorDialog({
+function CertificateDialog({
   picker,
   item,
-  isProjects,
   certificateAssets,
   errors,
   onClose,
@@ -352,8 +392,7 @@ function EditorDialog({
   isSaving,
 }: {
   picker: React.Ref<DocumentHandle>;
-  item: Item;
-  isProjects: boolean;
+  item: Certificate;
   certificateAssets: CertificateAsset[];
   errors: FormErrors;
   onClose: () => void;
@@ -375,7 +414,7 @@ function EditorDialog({
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
             <h2 id="content-editor-title" className="text-2xl font-black">
-              Edit {isProjects ? 'Project' : 'Certificate'}
+              Edit Certificate
             </h2>
             <p className="text-sm text-muted-foreground">
               Keep portfolio content clean, complete, and synced with Supabase.
@@ -393,16 +432,12 @@ function EditorDialog({
         </div>
         <form className="space-y-4" onSubmit={onSubmit} noValidate>
           <fieldset className="min-w-0 space-y-4" disabled={isSaving}>
-            {isProjects ? (
-              <ProjectFields item={item as Project} errors={errors} />
-            ) : (
-              <CertificateFields
-                picker={picker}
-                item={item as Certificate}
-                certificateAssets={certificateAssets}
-                errors={errors}
-              />
-            )}
+            <CertificateFields
+              picker={picker}
+              item={item}
+              certificateAssets={certificateAssets}
+              errors={errors}
+            />
           </fieldset>
           {errors.submit && (
             <p className="text-sm text-red-300" role="alert">
@@ -443,6 +478,7 @@ function DeleteDialog({
         <h2 className="text-2xl font-black">Delete {getItemTitle(item)}?</h2>
         <p className="mt-3 text-sm text-muted-foreground">
           This permanently removes the item from Supabase when the admin app is connected.
+          {'tags' in item && item.study ? ' Its linked case study will also be deleted.' : ''}
         </p>
         <div className="mt-6 flex justify-end gap-3">
           <Button variant="ghost" onClick={onCancel} disabled={isSaving}>
@@ -461,12 +497,14 @@ function ProjectFields({ item, errors }: { item: Project; errors: FormErrors }) 
     <>
       <Field name="title" label="Title" defaultValue={item.title} error={errors.title} />
       <Field name="slug" label="Slug" defaultValue={item.slug} error={errors.slug} />
-      <Area
-        name="description"
-        label="Description"
-        defaultValue={item.description}
-        error={errors.description}
-      />
+      <div className="sm:col-span-2">
+        <Area
+          name="description"
+          label="Card description"
+          defaultValue={item.description}
+          error={errors.description}
+        />
+      </div>
       <Field name="image" label="Cover Image URL" defaultValue={item.image} error={errors.image} />
       <Field name="tags" label="Tags" defaultValue={item.tags.join(', ')} error={errors.tags} />
       <Field
@@ -486,7 +524,7 @@ function ProjectFields({ item, errors }: { item: Project; errors: FormErrors }) 
         error={errors.sortOrder}
       />
       <Check name="featured" label="Featured project" defaultChecked={item.featured} />
-      <Check name="published" label="Published" defaultChecked={item.published} />
+      <Check name="published" label="Publish project card" defaultChecked={item.published} />
     </>
   );
 }
@@ -631,12 +669,6 @@ function validateItem(item: Item, isProjects: boolean, existing: Item[]) {
   if ('image' in item && item.image && !isValidUrl(item.image)) errors.image = 'Enter a valid URL.';
   return errors;
 }
-async function persistItem(mode: Mode, item: Item, exists: boolean) {
-  if (!isSupabaseConfigured) return item;
-  return mode === 'projects'
-    ? saveContent('projects', item as Project, exists)
-    : saveContent('certificates', item as Certificate, exists);
-}
 function getItemTitle(item: Item) {
   return item.title;
 }
@@ -654,8 +686,8 @@ function number(form: FormData, key: string) {
 }
 function isValidUrl(value: string) {
   try {
-    new URL(value);
-    return true;
+    const url = new URL(value);
+    return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password;
   } catch {
     return false;
   }

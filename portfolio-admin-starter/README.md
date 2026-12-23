@@ -103,3 +103,18 @@ The `supabase` folder contains SQL for the backend:
 - `supabase/project-image-migration.sql` adds the project `image` column for existing deployments.
 
 Before production, review and tighten RLS so only approved admin users can write content.
+
+## Project case studies
+
+Open Projects and edit a project. Overview controls the original card, including its own publish setting. Story, Media, Development and Impact are optional. Save with **Publish case study** off to keep a draft. A card-only edit leaves its case study alone. Deleting a project also deletes its linked case study.
+
+The connected editor uses the existing Supabase migration `add_portfolio_project_case_studies`. It loads the optional one-to-one relationship by project ID. Timestamps guard against overwriting another editing session. Each table saves separately. After a partial save the dialog reports which part succeeded and keeps the other edits available for retry.
+
+For a local review, run the app without Supabase variables. Demo changes last until the page reloads. Select existing and Upload use authenticated storage and are only available when connected. A preview with real Supabase variables writes to the configured database.
+
+### Gallery
+
+- Add a permanent HTTPS image link, select an existing WebP or upload JPG, PNG or WebP images up to 5 MB each. The first image is the cover. The existing card image remains separate.
+- New files upload on save. After a failed save the open editor retains successful uploads for retry. Removing a gallery entry leaves the underlying object available for reuse.
+- The administrator previews private uploads using temporary links. The database keeps the stable Wizadmin document URL. A direct external link retains its own access rules.
+- This branch only changes the editor. Existing public storage policies cover certificates and achievements. Before enabling gallery uploads on the public site, extend the visitor read policy to match only the exact WebP URL in an associated published case study on a published project. Leave the bucket private. Recheck draft, published and unpublished access. Video links should be validated against the supported provider before embedding.
