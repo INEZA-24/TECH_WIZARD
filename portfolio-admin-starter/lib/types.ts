@@ -1,4 +1,8 @@
+import type { CaseStudy } from './case-study';
+
 export type Project = {
+  study?: CaseStudy;
+  updatedAt?: string;
   id: string;
   slug: string;
   title: string;
