@@ -117,4 +117,34 @@ For a local review, run the app without Supabase variables. Demo changes last un
 - Add a permanent HTTPS image link, select an existing WebP or upload JPG, PNG or WebP images up to 5 MB each. The first image is the cover. The existing card image remains separate.
 - New files upload on save. After a failed save the open editor retains successful uploads for retry. Removing a gallery entry leaves the underlying object available for reuse.
 - The administrator previews private uploads using temporary links. The database keeps the stable Wizadmin document URL. A direct external link retains its own access rules.
-- This branch only changes the editor. Existing public storage policies cover certificates and achievements. Before enabling gallery uploads on the public site, extend the visitor read policy to match only the exact WebP URL in an associated published case study on a published project. Leave the bucket private. Recheck draft, published and unpublished access. Video links should be validated against the supported provider before embedding.
+- The homepage and Projects list show **View Details** only when both the project and its case study are published. Direct links use `project.html?slug=<project-slug>`. Unpublishing the study keeps the original project card and its links.
+- The viewer opens the first image, with a walkthrough available for multiple images. A permanent HTTPS video link takes precedence and opens in a new tab. The project image is the fallback when the gallery is empty.
+
+### Public gallery access
+
+After installing document uploads and the case study table, apply this policy update once through Supabase migrations. It keeps the bucket private and retains the existing certificate and achievement rules. It only enables the Wizadmin redirect for a gallery image when the stored URL matches the exact uploaded WebP key and both records are published. External gallery links work independently.
+
+```sql
+alter policy "Visitors read documents linked to published entries"
+on storage.objects to anon
+using (
+  bucket_id = 'portfolio-documents' and (
+    exists (select 1 from public.certifications c where c.published and c.certificate_file = objects.name)
+    or exists (select 1 from public.achievements a where a.published and a.certificate_file = objects.name)
+    or (
+      objects.name ~ '^upload-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}-[a-z0-9_-]{1,64}[.]webp$'
+      and exists (
+        select 1
+        from public.project_case_studies s
+        join public.projects p on p.id = s.project_id
+        where p.published and s.published
+          and s.gallery @> jsonb_build_array(jsonb_build_object(
+            'url', 'https://wizadmin.vercel.app/api/documents/' || objects.name
+          ))
+      )
+    )
+  )
+);
+```
+
+Verify with an uploaded WebP used only by the test gallery. In a signed-out session, request the permanent Wizadmin URL. Expect 404 for a draft, a temporary redirect when both records are published, and 404 again after unpublishing either one. An already issued signed link can remain valid for up to two minutes.

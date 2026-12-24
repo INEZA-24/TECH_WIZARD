@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project | Fidele</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <meta name="theme-color" content="#0a192f" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/index.css" />
+    <link rel="stylesheet" href="css/project.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav>
+          <a href="index.html" class="logo"
+            >Fidele<span aria-hidden="true">.</span></a
+          >
+          <button
+            class="menu-toggle"
+            id="hamburger"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-controls="navLinks"
+            aria-expanded="false"
+          >
+            <span></span><span></span><span></span>
+          </button>
+          <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About</a></li>
+            <li><a href="projects.html" class="active">Projects</a></li>
+            <li><a href="certifications.html">Certificates</a></li>
+            <li><a href="contact.html" class="nav-contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="container case-message" id="state">
+        <h1 role="status" id="message">Loading project…</h1>
+        <button type="button" id="retry" class="cta solid" hidden>
+          Try again
+        </button>
+        <a class="cta" href="projects.html">All projects</a>
+      </div>
+      <article id="details" hidden>
+        <div class="case-hero">
+          <div
+            class="network-background"
+            data-network-mode="projects"
+            aria-hidden="true"
+          ></div>
+          <div class="container case-grid">
+            <div class="intro">
+              <div class="crumb">
+                <a href="projects.html">Projects</a
+                ><span aria-hidden="true">/</span>Case study
+              </div>
+              <h1 id="title"></h1>
+              <p id="summary"></p>
+              <div id="tags"></div>
+              <div class="actions" id="actions">
+                <a
+                  class="cta solid"
+                  id="live"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><i
+                    class="ic fas fa-up-right-from-square"
+                    aria-hidden="true"
+                  ></i
+                  >Live Demo</a
+                >
+                <a
+                  class="cta"
+                  id="code"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><i class="ic fab fa-github" aria-hidden="true"></i>Code</a
+                >
+              </div>
+            </div>
+            <div class="gallery" id="gallery">
+              <div class="stage">
+                <div id="picture" class="picture"></div>
+                <button
+                  class="expand"
+                  type="button"
+                  aria-label="Expand gallery"
+                  title="Expand gallery"
+                  id="expand"
+                >
+                  <i class="ic fas fa-expand" aria-hidden="true"></i>
+                </button>
+                <button hidden id="play" class="play" type="button">
+                  <i class="ic fas fa-circle-play" aria-hidden="true"></i
+                  ><span>Play walkthrough</span>
+                </button>
+              </div>
+              <div id="slides" role="group" aria-label="Project gallery"></div>
+            </div>
+          </div>
+        </div>
+        <div class="article-body">
+          <div class="container reading">
+            <aside class="facts">
+              <h2>Project overview</h2>
+              <dl>
+                <div id="roleRow">
+                  <dt>
+                    <i class="ic fas fa-users" aria-hidden="true"></i>My role
+                  </dt>
+                  <dd id="role"></dd>
+                </div>
+                <div id="schoolRow">
+                  <dt>
+                    <i class="ic fas fa-school" aria-hidden="true"></i>Built for
+                  </dt>
+                  <dd id="school"></dd>
+                </div>
+                <div id="stackRow">
+                  <dt>
+                    <i class="ic fas fa-layer-group" aria-hidden="true"></i
+                    >Technologies
+                  </dt>
+                  <dd id="stack"></dd>
+                </div>
+              </dl>
+            </aside>
+            <div class="story">
+              <div class="passage" id="storyRow">
+                <h2>Why I built it</h2>
+                <p id="story"></p>
+              </div>
+              <div class="passage" id="processRow">
+                <h2>How it works</h2>
+                <p id="process"></p>
+              </div>
+              <div class="passage" id="behindRow">
+                <h2>Behind the build</h2>
+                <p id="behind"></p>
+              </div>
+              <details id="architecture">
+                <summary>
+                  <i class="ic fas fa-diagram-project" aria-hidden="true"></i
+                  >Under the hood<i
+                    class="ic fas fa-chevron-down"
+                    aria-hidden="true"
+                  ></i>
+                </summary>
+                <div class="under">
+                  <h3>System architecture</h3>
+                  <div class="system" id="steps"></div>
+                  <p id="tech"></p>
+                </div>
+              </details>
+              <div class="passage" id="resultRow">
+                <h2>What the system makes possible</h2>
+                <p id="result"></p>
+              </div>
+              <div class="passage" id="lessonRow">
+                <h2>What I learned</h2>
+                <p id="lesson"></p>
+              </div>
+              <div class="passage" id="nextRow">
+                <h2>What’s next</h2>
+                <p id="next"></p>
+              </div>
+              <a class="cta" href="projects.html"
+                ><i class="ic fas fa-folder-open" aria-hidden="true"></i>All
+                projects</a
+              >
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+    <dialog data-lenis-prevent id="viewer" aria-labelledby="viewerTitle">
+      <div class="head">
+        <h2 id="viewerTitle"></h2>
+        <button class="dismiss" aria-label="Close gallery" type="button">
+          <i class="ic fas fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div id="fullPicture" class="picture"></div>
+      <div class="tourline"><div id="elapsed"></div></div>
+      <div class="tourRow">
+        <div>
+          <p aria-live="polite" id="caption"></p>
+          <span id="footnote"></span>
+        </div>
+        <div class="tourControls">
+          <button id="previous" aria-label="Previous screen">
+            <i class="ic fas fa-chevron-left" aria-hidden="true"></i>
+          </button>
+          <button id="toggle" aria-label="Play walkthrough">
+            <i class="ic fas fa-play" aria-hidden="true"></i>
+          </button>
+          <button id="following" aria-label="Next screen">
+            <i class="ic fas fa-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <footer>
+      <div class="container">
+        <div class="social-icons">
+          <a
+            href="https://www.instagram.com/techwizard285/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit Fidele on Instagram"
+            ><i class="fab fa-instagram"></i></a
+          ><a
+            href="https://github.com/INEZA-24"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit Fidele on GitHub"
+            ><i class="fab fa-github"></i></a
+          ><a
+            href="https://www.linkedin.com/in/ineza-fidele-b06554331/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit Fidele on LinkedIn"
+            ><i class="fab fa-linkedin-in"></i
+          ></a>
+        </div>
+        <p>&copy; <span id="year"></span> Fidele. All rights reserved.</p>
+      </div>
+    </footer>
+    <script src="script/content-store.js"></script>
+    <script src="script/project.js"></script>
+    <script src="script/network-background.js"></script>
+  </body>
+</html>

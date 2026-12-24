@@ -1855,6 +1855,19 @@ footer {
     transition: color 0.2s ease;
 }
 
+.featured-projects .featured-project-actions a.project-details,
+.project-links a.project-details {
+    color: #f7fafc;
+    font-weight: 650;
+}
+
+.featured-projects .featured-project-actions a.project-details:is(:hover, :focus-visible),
+.project-links a.project-details:is(:hover, :focus-visible) {
+    color: var(--primary-light);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
 .featured-projects .featured-project-actions a:hover {
     color: var(--primary);
     background: transparent;
