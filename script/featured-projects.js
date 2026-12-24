@@ -163,6 +163,14 @@
             link.innerHTML = `<i class="${iconClass}" aria-hidden="true"></i>${label}`;
             actions.appendChild(link);
         };
+        if (project.detailsUrl) {
+            const details = document.createElement('a');
+            details.href = project.detailsUrl;
+            details.textContent = 'View Details';
+            details.className = 'project-details';
+            details.setAttribute('aria-label', 'View Details for ' + project.title);
+            actions.appendChild(details);
+        }
         addLink(project.github, 'Code', 'fab fa-github');
         addLink(project.demo, 'Live Demo', 'fas fa-external-link-alt');
 
